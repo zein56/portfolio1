@@ -136,18 +136,6 @@ function myProjects(){
             icon:'https://github.com/zein56/moon-game-./blob/main/GameTitle.gif?raw=true',
             description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
             link:'https://zein56.github.io/moon-game-./'
-        },
-        {
-            name:'tetris',
-            icon:'https://i.pinimg.com/736x/e4/93/9b/e4939beb308fb5edf4d939551f14722f.jpg',
-            description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
-            link:'https://zein56.github.io/tetris-./'
-        },
-        {
-            name:'tetris',
-            icon:'https://i.pinimg.com/736x/e4/93/9b/e4939beb308fb5edf4d939551f14722f.jpg',
-            description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
-            link:'https://zein56.github.io/tetris-./'
         }
 
     ]
