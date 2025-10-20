@@ -27,8 +27,8 @@ addWelcomePixels()
             '00000001111011110110000000011100011000001100011010110110110000000',
             '00000000100000100011111001111111001111100111110010110110011111000',
         ]
-         */
-function addWelcomePixels() {
+         */ 
+function addWelcomePixels() { 
     const pixels =
         [
             '00000000000000000000000000000000000000000000000000000000000000000',
@@ -51,15 +51,14 @@ function addWelcomePixels() {
         container.style.gridTemplateColumns = `repeat(${pixels[0].length}, 10px)`;
         container.style.gap = '1px';
         
-        pixels.forEach((row ,rowIndex)=> {
-          row.split('').forEach((bit ,colIndex)=> {
+        pixels.forEach(row => {
+          row.split('').forEach(bit=> {
             const pixel = document.createElement('div');
             pixel.style.width = '10px';
             pixel.style.height = '10px';
             //pixel.style.background = bit === '1' ? 'black' : 'white';
             if (bit == 1) {
                 pixel.className = 'pixel'
-                pixel.id = `px_${rowIndex}_${colIndex}`;
             }
             container.appendChild(pixel);
           });
@@ -114,3 +113,94 @@ function moveBall(){
 
 moveBall();
 
+
+myProjects()
+function myProjects(){
+     
+    projects =
+    [ 
+        {
+            name:'tic tac toe',
+            icon:'https://a0.anyrgb.com/pngimg/1104/1804/tic-tac-toe-tic-tac-tic-8bit-black-m-games-recreation-video-game-point-game.png',
+            description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
+            link:'https://zein56.github.io/tic-tac-./'
+        },
+        {
+            name:'tetris',
+            icon:'https://i.pinimg.com/736x/e4/93/9b/e4939beb308fb5edf4d939551f14722f.jpg',
+            description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
+            link:'https://zein56.github.io/tetris-./'
+        },
+        {
+            name:'moonGame',
+            icon:'https://github.com/zein56/moon-game-./blob/main/GameTitle.gif?raw=true',
+            description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
+            link:'https://zein56.github.io/moon-game-./'
+        },
+        {
+            name:'tetris',
+            icon:'https://i.pinimg.com/736x/e4/93/9b/e4939beb308fb5edf4d939551f14722f.jpg',
+            description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
+            link:'https://zein56.github.io/tetris-./'
+        },
+        {
+            name:'tetris',
+            icon:'https://i.pinimg.com/736x/e4/93/9b/e4939beb308fb5edf4d939551f14722f.jpg',
+            description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
+            link:'https://zein56.github.io/tetris-./'
+        }
+
+    ]
+    const container = document.getElementById('projects');
+    projects.forEach((projectInfo,index)=>{
+        const project = document.createElement('div');
+        project.classList.add('windowCover','project')
+        project.innerHTML = `
+        
+            <div class="windowTitle" onclick='Zindex(this)'>
+                <div class="title">`+projectInfo.name+`</div> 
+                <div class="titleButtons">
+                    <button>!</button>
+                    <button>?</button>
+                    <button>x</button>
+
+                </div> 
+            </div>
+            <div class="windowBorder"></div>
+            <div class="windowContent">
+                <img class="projectImg" src="`+projectInfo.icon+`" alt="">
+                <div class="description">`+projectInfo.description+`</div>
+                
+            </div> <button class="openButton"  onclick="window.location.href='`+projectInfo.link+`';">Open</button>
+        `
+        const closeBtn = project.querySelector('.titleButtons button:last-child');
+        closeBtn.addEventListener('click', (event) => {
+            event.stopPropagation(); // bubbling'i durdur
+            close(index); // pencereyi kapat
+        });
+        container.appendChild(project);
+        project.style.left = index*50 +'px'
+        project.id = index;
+        project.setAttribute('onclick', 'Zindex(this)');
+
+        project.style.zIndex = index;
+        if (index != 0) {
+            project.style.top = index*30 -400*index +'px'
+        }
+        //projectLen++;
+    })
+}
+//var projectLen = 0;
+function Zindex(project) {
+    //console.log(project)
+    let allProjects = document.getElementById('projects').querySelectorAll('.project')
+    allProjects.forEach(p=>{
+        p.style.zIndex = p.id;
+    })
+    project.style.zIndex = 100;
+
+}
+function close(id){
+    //console.log(id)
+    document.getElementById(id).style.zIndex = id;
+}

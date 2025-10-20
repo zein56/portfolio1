@@ -137,18 +137,12 @@ header{
 @media (max-width: 1080px) {
     .about {
         position: relative;
-        right: auto; /* absolute ayarlarını iptal etmek için */
+        right: auto; 
         top: auto;
-        margin: 20px auto; /* ortalamak veya boşluk vermek için */
+        margin: 20px auto; 
     }
 }
-.welcome{
-    position: absolute;
-    font-size: 100px;
-    width: 50%;
-    bottom: 30%;
-    left: 10%;
-}
+
 
 .projectsTitle{
     margin-top: 200px;
@@ -157,17 +151,32 @@ header{
     padding-left: 20px;
 }
 .projects{
-    margin-top: 50px;
-    display: flex;
-    justify-content: space-around;
-    flex-wrap:wrap ;
+    margin: 50px;
 }
 
-.projects .windowCover{
+.projects .project{
+    position: relative;
     width: 500px;
     height: 400px;
     margin: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 0;
 }
+.projects .project .openButton{
+    height: 30px;
+}
+.projects .project .windowContent .projectImg{
+    width: 50%;
+    float: left;
+    margin: 10px; 
+}
+.projects .project .windowContent .description{
+    text-align: justify;
+}
+
+
+
 footer{
     background: #c9c9c9;
     width: 100%;
@@ -215,28 +224,4 @@ footer .section button img{
     align-items: center;
     padding: 0px 10px;
     margin: 0px 10px;
-}
-nav{
-    background: #888;
-    padding: 10px;
-    display: flex;
-    justify-content: space-evenly;
-}
-nav button{
-    background: #C0C0C0; 
-    padding: 5px;
-    border-top: 2px solid white;
-    border-left: 2px solid white;
-    border-right: 2px solid #D3D3D3;
-    border-bottom: 2px solid #D3D3D3;
-    box-shadow: 2px 2px 0px #555;
-}
-nav button:active{
-    position: relative;
-    background: darkblue;
-    color: white;
-    border: 2px solid #666;
-    left: 2px;
-    top: 2px;
-    box-shadow: none;
 }
