@@ -28,7 +28,7 @@ body{
     background: #c9c9c9;
     padding-top: 2px;
     box-shadow: 2px 2px 0px ;
-    
+    transition: transform 0.5s ease;
 }
 .windowTitle{
     position: relative;
@@ -91,22 +91,58 @@ body{
     padding: 2px;
 }
 /*///////////////////////////////////*/
+
+nav{
+    
+    display: flex;
+    justify-content: first baseline;
+    align-items: center;
+    margin: 5px;
+}
+nav .app{
+    margin: 5px; 
+    width: 70px;
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+}
+nav .app img{
+    height: 80%;
+}
+nav .app .appName{
+    margin-top: 2px;
+    width: 100%;
+    height: 14%;
+    text-align: center;
+    font-size: 10px;
+    
+}
+nav .app:hover{
+    background: #c9c9c951;
+    
+}
+
+
 header{
     margin: 60px ;
 }
 .headerCover{
-    /*background: #c9c9c9;
-    border-top: 2px solid white;
-    border-left: 2px solid white;
-    border-right: 2px solid #333;
-    border-bottom: 2px solid #333;*/
     width: 100%;
     height: 600px;
-    position: relative;
     display: flex;
     flex-direction: column;
+    z-index: 0;
+    position: relative;
 }
-
+#artContainer{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 .buttons{
     display: flex;
@@ -116,15 +152,7 @@ header{
 .buttons div{
     padding: 0px 5px;
 }
-/*.header{
-    background: white;
-    margin: 10px;
-    height: 80%;
-    border-top: 2px solid #333;
-    border-left: 2px solid #333;
-    border-right: 2px solid #efefef;
-    border-bottom: 2px solid #efefef;
-}   */
+
 .about{
     
     width: 500px;
@@ -132,7 +160,7 @@ header{
     position: absolute;
     right: 15%;
     top: 3%;
-    
+    z-index: 0;
 } 
 
 @media (max-width: 1410px) {
@@ -146,7 +174,7 @@ header{
 }
 @media (max-width: 990px) {
     header{
-        margin: 10px 200px;
+        margin: 10px 20px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -165,6 +193,7 @@ header{
 
 .projectsTitle{
     margin-top: 200px;
+    margin-bottom: 10px;
     font-size: 50px;
     text-decoration: underline;
     padding-left: 20px;

@@ -8,14 +8,24 @@
 </head>
 
 <body>
+    <nav>
+        <div class="app" onclick="Zindex(document.getElementById('headerCover'))">
+            <img src="https://win98icons.alexmeub.com/icons/png/computer_explorer_cool-0.png" alt="">
+            <div class="appName">My computer</div>
+        </div>
+        <div class="app" onclick="Zindex(document.getElementById('aboutWindow'))">
+            <img src="https://win98icons.alexmeub.com/icons/png/file_set-0.png" alt="">
+            <div class="appName">about me</div>
+        </div>
+    </nav>
     <header>
-        <div class="headerCover windowCover">
+        <div style="z-index: 0;" id="headerCover" class="windowCover headerCover"  onclick='Zindex(this)'>
         <div class="windowTitle">
             <div class="title"><img src="https://win98icons.alexmeub.com/icons/png/computer_explorer_cool-0.png" alt=""> My Computer</div>
             <div class="titleButtons">
                 <button>!</button>
                 <button>?</button><!--▢-->
-                <button>x</button>
+                <button class="closeBtn">x</button>
             </div>
             <!--<div class="buttons">
                 <div>about</div>
@@ -26,11 +36,11 @@
         <div class="windowBorder"></div>
         <div id="container" class="header windowContent">
             <!--<div class="welcome">Welcome</div>-->
-            <div id="pixelArt"></div>
+            <div id="artContainer"><div id="pixelArt"></div></div>
         </div>
         
         </div>
-        <div id="aboutWindow" class="about windowCover">
+        <div  style="z-index: 0;" id="aboutWindow" class="windowCover about"  onclick='Zindex(this)'>
             <div class="windowTitle">
                 <div class="title">about me 
                     
@@ -42,7 +52,7 @@
                 <div class="titleButtons">
                     <button>!</button>
                     <button>?</button><!--▢-->
-                    <button>x</button>
+                    <button class="closeBtn">x</button>
                 </div>
             </div>
             <div class="windowBorder"></div>
@@ -56,6 +66,8 @@ Fluent in Arabic and proficient in Turkish, with basic working knowledge of Engl
     </div> 
     </header>
     <div class="projectsTitle">my projects</div>
+    <nav id="projectsNav">        
+    </nav>
     <div id="projects" class="projects">
         
         

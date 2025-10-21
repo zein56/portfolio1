@@ -40,7 +40,6 @@ function addWelcomePixels() {
             "10001011110111001110011001000101111"
             ];
     }      
-
         
         const container = document.getElementById('pixelArt');
         container.style.display = 'grid';
@@ -59,110 +58,147 @@ function addWelcomePixels() {
             container.appendChild(pixel);
           });
         });
-        let ball = document.createElement('div');
-        ball.style.width = '10px';
-        ball.style.height = '10px';
-        ball.id = 'ball';
-        document.body.appendChild(ball);
+        
 }
 
-function moveBall(){
-    let ball = document.getElementById('ball');
+function moveBall() {
+    const ball = document.createElement('div');
+    ball.style.width = '15px';
+    ball.style.height = '15px';
+    ball.style.position = 'absolute';
+    ball.style.background = 'red';
+    ball.style.borderRadius = '50%';
+    ball.id = 'ball';
+    document.getElementById('headerCover').appendChild(ball);
+
     const container = document.getElementById('container');
-    const container2 = document.getElementById('aboutWindow');
-    let upDown = 5;
-    let rightLeft = 5;
-    //ball.style.top = '0px';
-    //ball.style.left = '0px';
-    //if (!ball.style.top) ball.style.top = '110px';
-    //if (!ball.style.left) ball.style.left = '110px';
-    ball.style.top = '200px';
-    ball.style.left = '200px';
-    function move(){
-        let top = parseInt(ball.style.top);
+    const rect = container.getBoundingClientRect();
+    const parentRect = container.parentElement.getBoundingClientRect();
+
+    let dx = 5;
+    let dy = 5;
+
+    ball.style.left = (rect.left - parentRect.left + 20) + 'px';
+    ball.style.top = (rect.top - parentRect.top + 20) + 'px';
+
+    function move() {
+        let top = parseInt(ball.style.top); 
         let left = parseInt(ball.style.left);
-        if (top + ball.offsetHeight >=  container.offsetTop+container.offsetHeight|| top <= container.offsetTop) {
-            upDown *= -1;
-        }
-        if ((left + ball.offsetWidth >= container2.offsetLeft && window.innerWidth >= 990   )  ||
-        left + ball.offsetWidth >= container.offsetLeft+container.offsetWidth+60 || left <= container.offsetLeft +60) {
-            rightLeft *= -1;
-        }
- 
-        ball.style.top = top + upDown + 'px';
-        ball.style.left = left + rightLeft + 'px';
-        const pixels = document.querySelectorAll(".pixel")
-        pixels.forEach(px =>{
-            const pxL = parseInt(px.offsetLeft)+60; 
-            const pxT = parseInt(px.offsetTop);
-                if(left +11 >= pxL && left <= pxL+11 && top+11 >= pxT && top <= pxT+11 ){
-                    upDown *= -1;
-                    rightLeft *= -1;
-                    px.className = '';
+        const containerRect = container.getBoundingClientRect();
+        const parentRect = container.parentElement.getBoundingClientRect();
+
+        const topLimit = containerRect.top - parentRect.top;
+        const bottomLimit = containerRect.bottom - parentRect.top - ball.offsetHeight;
+        const leftLimit = containerRect.left - parentRect.left;
+        const rightLimit = containerRect.right - parentRect.left - ball.offsetWidth;
+
+        if (top <= topLimit || top >= bottomLimit) dy *= -1;
+        if (left <= leftLimit || left >= rightLimit) dx *= -1;
+
+        ball.style.top = top + dy + 'px';
+        ball.style.left = left + dx + 'px';
+
+        const pixels = document.querySelectorAll(".pixel");
+        pixels.forEach(px => {
+            const pxL = px.offsetLeft; 
+            const pxT = px.offsetTop;
+            const pxW = px.offsetWidth;
+            const pxH = px.offsetHeight;
+
+            if (left + ball.offsetWidth > pxL &&
+                left < pxL + pxW &&
+                top + ball.offsetHeight > pxT &&
+                top < pxT + pxH) {
+
+                const overlapLeft = left + ball.offsetWidth - pxL;
+                const overlapRight = pxL + pxW - left;
+                const overlapTop = top + ball.offsetHeight - pxT;
+                const overlapBottom = pxT + pxH - top;
+
+                const minOverlap = Math.min(overlapLeft, overlapRight, overlapTop, overlapBottom);
+                if (minOverlap === overlapLeft || minOverlap === overlapRight) dx *= -1;
+                if (minOverlap === overlapTop || minOverlap === overlapBottom) dy *= -1;
+
+                px.className ='';
             }
-            
-        })
-    
-    requestAnimationFrame(move)
+        });
+
+        requestAnimationFrame(move);
     }
+
     move();
 }
+
 
 moveBall();
 
 
 myProjects()
 function myProjects(){
-     
-    projects =
+    let projects =
     [ 
         {
+            id:'ticTacToe',
             name:'tic tac toe',
-            icon:'https://a0.anyrgb.com/pngimg/1104/1804/tic-tac-toe-tic-tac-tic-8bit-black-m-games-recreation-video-game-point-game.png',
+            icon:'https://img.icons8.com/?size=100&id=D5v6Faacs6m5&format=png&color=000000',
+            img:'https://a0.anyrgb.com/pngimg/1104/1804/tic-tac-toe-tic-tac-tic-8bit-black-m-games-recreation-video-game-point-game.png',
             description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
             link:'https://zein56.github.io/tic-tac-./'
         },
         {
+            id:'tetris',
             name:'tetris',
-            icon:'https://i.pinimg.com/736x/e4/93/9b/e4939beb308fb5edf4d939551f14722f.jpg',
+            icon:'https://img.icons8.com/?size=100&id=UIyvnunKH4yM&format=png&color=000000',
+            img:'https://i.pinimg.com/736x/e4/93/9b/e4939beb308fb5edf4d939551f14722f.jpg',
             description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
             link:'https://zein56.github.io/tetris-./'
         },
         { 
-            name:'moonGame',
-            icon:'https://github.com/zein56/moon-game-./blob/main/GameTitle.gif?raw=true',
+            id:'moonGame',
+            name:'moon Game',
+            icon:'https://img.icons8.com/?size=100&id=ML5Ax8n0slsb&format=png&color=000000',
+            img:'https://github.com/zein56/moon-game-./blob/main/GameTitle.gif?raw=true',
             description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
             link:'https://zein56.github.io/moon-game-./'
         }
 
     ]
+    const projectsApps = document.getElementById('projectsNav');
+    
+
+
     const container = document.getElementById('projects');
     projects.forEach((projectInfo,index)=>{
         const project = document.createElement('div');
+        project.id = projectInfo.id;
         project.classList.add('windowCover','project')
         project.innerHTML = `
         
-            <div class="windowTitle" onclick='Zindex(this)'>
+            <div class="windowTitle"'>
                 <div class="title">`+projectInfo.name+`</div> 
                 <div class="titleButtons">
                     <button>!</button>
                     <button>?</button>
-                    <button>x</button>
+                    <button class='closeBtn'>x</button>
 
                 </div> 
             </div>
             <div class="windowBorder"></div>
             <div class="windowContent">
-                <img class="projectImg" src="`+projectInfo.icon+`" alt="">
+                <img class="projectImg" src="`+projectInfo.img+`" alt="">
                 <div class="description">`+projectInfo.description+`</div>
                 
             </div> <button class="openButton"  onclick="window.location.href='`+projectInfo.link+`';">Open</button>
         `
-        const closeBtn = project.querySelector('.titleButtons button:last-child');
-        closeBtn.addEventListener('click', (event) => {
-            event.stopPropagation(); // bubbling'i durdur
-            close(index); // pencereyi kapat
-        });
+        const projectApp = document.createElement('div');
+        projectApp.classList.add('app');//onclick="" 
+        projectApp.addEventListener('click', () => {
+            Zindex(project);
+        });  
+        projectApp.innerHTML = `
+            <img src="`+projectInfo.icon+`" alt="">
+            <div class="appName">`+projectInfo.name+`</div>`
+        projectsApps.appendChild(projectApp);
         container.appendChild(project);
         project.style.left = index*50 +'px'
         project.id = index;
@@ -175,17 +211,44 @@ function myProjects(){
         //projectLen++;
     })
 }
+        
 //var projectLen = 0;
-function Zindex(project) {
-    //console.log(project)
-    let allProjects = document.getElementById('projects').querySelectorAll('.project')
-    allProjects.forEach(p=>{
-        p.style.zIndex = p.id;
-    })
-    project.style.zIndex = 100;
+function Zindex(window) {
+    //console.log(window)
+    let allwindow = document.body.querySelectorAll('.windowCover')
+    allwindow.forEach(p=>{
+        p.style.zIndex = 1;
+        //p.style.transform = 'scale(0.99)'
 
+    })
+    window.style.zIndex = 2;
+    window.style.transform = 'scale(1.005)'
+    setTimeout(() => {
+        window.style.transform = 'scale(1)'
+    }, 200);
 }
-function close(id){
-    //console.log(id)
-    document.getElementById(id).style.zIndex = id;
+let closeBtn = document.body.querySelectorAll('.closeBtn');
+closeBtn.forEach(btn=>{
+    //console.log(btn)
+    btn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    close(btn);
+});
+})
+
+function close(btn){
+    let allwindow = document.body.querySelectorAll('.windowCover')
+    allwindow.forEach(p=>{
+        p.style.zIndex = 1;
+        //p.style.transform = 'scale(0.99)'
+
+    })
+    let window = btn.closest('.windowCover');
+    
+    window.style.zIndex = 0;
+    //window.style.transform = 'scale(0.99)'
+    setTimeout(() => {
+        //window.style.transform = 'scale(1)'
+    }, 200);
+    console.log(window) 
 }
