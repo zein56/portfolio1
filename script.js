@@ -161,6 +161,52 @@ function myProjects(){
             description:'Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia dolores soluta veritatis accusantium facere nobis ea, iste, quos repudiandae alias nemo sint pariatur nam nisi ratione praesentium voluptatum incidunt magnam rem. Hic exercitationem, dolores impedit iste magnam quidem, ad iure voluptatum fugit fuga corrupti similique ab beatae est. Fuga, culpa quos. At quis, ullam eum officia quasi, impedit maxime similique, voluptas ducimus alias architecto repellat veniam ad. Doloribus ipsa modi quisquam quia velit error fugit rem deserunt cumque minus dolores minima distinctio recusandae earum sit deleniti, veniam corporis vel nihil sapiente odit labore illo! Numquam repellendus omnis aut consequatur. Nisi.',
             link:'https://zein56.github.io/moon-game-./'
         }
+        ,
+        { 
+            id:'carShop',
+            name:'car selling platform',
+            icon:'https://img.pikbest.com/png-images/20241029/vintage-mountain-sunset-car-icon_11022586.png!w700wp',
+            img:'https://static.overfuel.com/dealers/bumble-auto/image/1937-mercedes-benz.jpg',
+            description:`Multi User Car Selling Platform
+
+Multi User Car Selling Platform is a modern car trading web application built with Node.js, MySQL, and React.
+It allows multiple users to create accounts, log in securely, and post their own car listings for sale.
+
+Features
+
+User Authentication:
+Secure sign up and login pages let each user manage their own listings with personalized access.
+
+Car Listing Management:
+After logging in, users can add cars for sale by uploading images and entering details such as make, model, price, and year.
+
+Home Page with Listings:
+All car listings are displayed on the home page with a clean, user-friendly interface.
+
+Filtering & Sorting:
+Users can easily filter cars by brand, price, model year, and other attributes, or sort listings by newest or lowest price.
+
+Search Functionality:
+A dynamic search bar allows users to quickly find specific cars from all active listings.
+
+Technical Stack
+
+Frontend: React.js
+
+Backend: Node.js (with Express.js framework)
+
+Database: MySQL
+
+API Design: RESTful APIs
+
+Authentication: Secure session management with JSON Web Tokens (JWT)
+
+Purpose
+
+This platform aims to make car buying and selling easy, fast, and secure.
+It’s ideal for both individual users looking to sell their own vehicles and dealers managing multiple listings.`,
+            link:'https://shopfrontend-production-da7c.up.railway.app/'
+        }
 
     ]
     const projectsApps = document.getElementById('projectsNav');
