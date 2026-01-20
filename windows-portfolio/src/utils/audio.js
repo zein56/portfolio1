@@ -1,7 +1,7 @@
 /* Classic Windows 95 Sound Utility */
 
 const SOUNDS = {
-    ERROR: '/windows-portfolio/chord.mp3',
+    ERROR: '/portfolio1/chord.mp3',
     STARTUP: 'https://www.orangefreesounds.com/wp-content/uploads/2014/09/Windows-95-startup-sound.mp3',
     SHUTDOWN: 'https://www.orangefreesounds.com/wp-content/uploads/2014/09/Windows-95-shutdown-sound.mp3',
 };
