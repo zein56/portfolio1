@@ -1,0 +1,24 @@
+.desktop {
+  width: 100vw;
+  height: 100vh;
+  background: var(--win95-desktop);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .desktop {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 44px;
+    /* Account for larger taskbar */
+  }
+}
+
+@media (max-width: 480px) {
+  .desktop {
+    padding-bottom: 50px;
+    /* Account for even larger taskbar on small mobile */
+  }
+}

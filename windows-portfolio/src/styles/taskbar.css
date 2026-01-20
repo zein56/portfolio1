@@ -1,0 +1,159 @@
+.taskbar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: var(--win95-gray);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px;
+  z-index: 9999;
+  font-family: var(--font-win95);
+}
+
+.taskbar-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+}
+
+.start-button {
+  height: 22px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.start-button img {
+  width: 16px;
+  height: 16px;
+}
+
+.taskbar-divider {
+  width: 2px;
+  height: 18px;
+  margin: 0 4px;
+  border-left: 1px solid var(--win95-dark-gray);
+  border-right: 1px solid var(--win95-white);
+}
+
+.taskbar-windows {
+  display: flex;
+  gap: 4px;
+  height: 100%;
+}
+
+.taskbar-item {
+  min-width: 120px;
+  max-width: 160px;
+  height: 22px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.taskbar-item img {
+  width: 16px;
+  height: 16px;
+}
+
+.taskbar-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Authentic Border States */
+.raised {
+  border-top: 1px solid var(--win95-white);
+  border-left: 1px solid var(--win95-white);
+  border-right: 1px solid var(--win95-black);
+  border-bottom: 1px solid var(--win95-black);
+  box-shadow:
+    1px 0 0 var(--win95-dark-gray) inset,
+    0 1px 0 var(--win95-dark-gray) inset,
+    -1px 0 0 var(--win95-light-gray) inset,
+    0 -1px 0 var(--win95-light-gray) inset;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .taskbar-container {
+    height: 44px;
+    padding: 4px;
+  }
+
+  .start-button {
+    height: 36px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .start-button img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .taskbar-divider {
+    height: 32px;
+  }
+
+  .taskbar-item {
+    min-width: 100px;
+    max-width: 140px;
+    height: 36px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .taskbar-item img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .taskbar-container {
+    height: 50px;
+  }
+
+  .start-button {
+    height: 42px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .taskbar-item {
+    min-width: 80px;
+    max-width: 120px;
+    height: 42px;
+    font-size: 13px;
+  }
+
+  .taskbar-windows {
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .taskbar-windows::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .taskbar-windows::-webkit-scrollbar-thumb {
+    background: var(--win95-dark-gray);
+    border-radius: 2px;
+  }
+}

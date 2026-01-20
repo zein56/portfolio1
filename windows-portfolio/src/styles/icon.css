@@ -1,0 +1,134 @@
+.icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+  height: 90px;
+  padding: 8px;
+  cursor: default;
+}
+
+.icon-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.icon-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.icon-title {
+  font-size: 11px;
+  color: white;
+  text-align: center;
+  padding: 2px 4px;
+  word-break: break-all;
+  max-width: 76px;
+  line-height: normal;
+}
+
+.icon-wrapper.selected .icon-title {
+  background-color: var(--win95-blue);
+  box-shadow: 0 0 0 1px var(--win95-dark-gray);
+  /* Faint outline like Win95 */
+}
+
+/* Authentic Selection Outline for dragging/focus */
+.icon-wrapper.selected .icon-img {
+  filter: sepia(1) saturate(5) hue-rotate(190deg);
+  /* Crude way to simulate blue tint */
+  opacity: 0.7;
+}
+
+.icon-title-edit {
+  font-size: 11px;
+  width: 100%;
+  background: white;
+  color: black;
+  border: 1px solid black;
+  text-align: center;
+  outline: none;
+}
+
+/* Solid Win95 Context Menu */
+.context-menu {
+  position: fixed;
+  min-width: 120px;
+  background: var(--win95-gray);
+  z-index: 10001;
+  padding: 2px;
+}
+
+.menu-item-simple {
+  padding: 4px 24px 4px 8px;
+  font-size: 11px;
+  color: black;
+}
+
+.menu-item-simple:hover {
+  background: var(--win95-blue);
+  color: white;
+}
+
+.menu-item-simple.disabled {
+  color: var(--win95-dark-gray);
+}
+
+.menu-divider-simple {
+  height: 1px;
+  background: var(--win95-dark-gray);
+  margin: 3px 1px;
+  border-bottom: 1px solid var(--win95-white);
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .icon-wrapper {
+    width: 70px;
+    height: 80px;
+    padding: 6px;
+  }
+
+  .icon-img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .icon-title {
+    font-size: 12px;
+    max-width: 68px;
+  }
+
+  .context-menu {
+    min-width: 160px;
+  }
+
+  .menu-item-simple {
+    padding: 8px 32px 8px 12px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .icon-wrapper {
+    width: 60px;
+    height: 70px;
+    padding: 4px;
+  }
+
+  .icon-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .icon-title {
+    font-size: 11px;
+    max-width: 56px;
+  }
+}

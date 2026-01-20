@@ -1,0 +1,210 @@
+:root {
+  /* Strict Windows 95 Palette */
+  --win95-gray: #c0c0c0;
+  --win95-white: #ffffff;
+  --win95-black: #000000;
+  --win95-dark-gray: #808080;
+  --win95-blue: #000080;
+  --win95-teal: #008080;
+
+  /* Font: Authentic MS Sans Serif feel */
+  --font-win95: "MS Sans Serif", "Tahoma", "Geneva", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-font-smoothing: none;
+  /* Crucial for that sharp retro look */
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-win95);
+  background-color: var(--win95-teal);
+}
+
+/* Authentic 3D Borders */
+.border-raised {
+  border-top: 2px solid var(--win95-white);
+  border-left: 2px solid var(--win95-white);
+  border-right: 2px solid var(--win95-dark-gray);
+  border-bottom: 2px solid var(--win95-dark-gray);
+}
+
+.border-sunken {
+  border-top: 2px solid var(--win95-dark-gray);
+  border-left: 2px solid var(--win95-dark-gray);
+  border-right: 2px solid var(--win95-white);
+  border-bottom: 2px solid var(--win95-white);
+}
+
+.border-sunken-dark {
+  border-top: 1px solid var(--win95-dark-gray);
+  border-left: 1px solid var(--win95-dark-gray);
+  border-right: 1px solid var(--win95-white);
+  border-bottom: 1px solid var(--win95-white);
+  box-shadow: 1px 1px 0 var(--win95-black) inset, -1px -1px 0 var(--win95-gray) inset;
+}
+
+.border-raised-top {
+  border-top: 2px solid var(--win95-white);
+  border-left: 2px solid var(--win95-white);
+  border-right: 2px solid var(--win95-dark-gray);
+}
+
+.border-window {
+  border: 1px solid var(--win95-white);
+  box-shadow:
+    1px 0 0 var(--win95-black),
+    0 1px 0 var(--win95-black),
+    -1px 0 0 var(--win95-light-gray) inset,
+    0 -1px 0 var(--win95-light-gray) inset;
+}
+
+/* Classic Button Utilities */
+.btn-win95 {
+  background: var(--win95-gray);
+  border-top: 2px solid var(--win95-white);
+  border-left: 2px solid var(--win95-white);
+  border-right: 2px solid var(--win95-dark-gray);
+  border-bottom: 2px solid var(--win95-dark-gray);
+  padding: 4px 6px;
+  font-family: var(--font-win95);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: default;
+}
+
+.btn-win95:active {
+  border-top: 2px solid var(--win95-dark-gray);
+  border-left: 2px solid var(--win95-dark-gray);
+  border-right: 2px solid var(--win95-white);
+  border-bottom: 2px solid var(--win95-white);
+  padding: 5px 5px 3px 7px;
+}
+
+.btn-win95-flat {
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.btn-win95-flat:hover {
+  background: var(--win95-gray);
+  border-top: 1px solid var(--win95-white);
+  border-left: 1px solid var(--win95-white);
+  border-right: 1px solid var(--win95-dark-gray);
+  border-bottom: 1px solid var(--win95-dark-gray);
+}
+
+/* Scrollbar Revert */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAABZJREFUeNpi2r9//38gYGAEESAJEGAAHl4E9UrS0SgAAAAASUVORK5CYII=");
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--win95-gray);
+  border-top: 2px solid var(--win95-white);
+  border-left: 2px solid var(--win95-white);
+  border-right: 2px solid var(--win95-dark-gray);
+  border-bottom: 2px solid var(--win95-dark-gray);
+}
+
+.glass-panel,
+.glass-dark {
+  /* Disable glass effects for 1:1 revert */
+  background: var(--win95-gray) !important;
+  backdrop-filter: none !important;
+  border: 2px solid var(--win95-white) !important;
+  border-right-color: var(--win95-dark-gray) !important;
+  border-bottom-color: var(--win95-dark-gray) !important;
+}
+
+/* ===== RESPONSIVE MOBILE STYLES ===== */
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+  :root {
+    font-size: 14px;
+  }
+
+  .btn-win95 {
+    padding: 6px 8px;
+    font-size: 12px;
+    min-height: 32px;
+    min-width: 32px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+
+  html,
+  body,
+  #root {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Larger touch targets */
+  .btn-win95 {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Scrollbar adjustments for mobile */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  :root {
+    font-size: 12px;
+  }
+
+  .btn-win95 {
+    font-size: 12px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+
+  /* Disable hover effects on touch devices */
+  .btn-win95-flat:hover {
+    background: transparent;
+    border: 1px solid transparent;
+  }
+
+  /* Larger tap targets */
+  button,
+  a,
+  .menu-item-simple,
+  .menu-item-classic {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

@@ -1,0 +1,45 @@
+.terminal-container {
+    background: #000;
+    color: #0f0;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+}
+
+.terminal-output {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 8px;
+}
+
+.terminal-line {
+    margin-bottom: 4px;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.terminal-input-line {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.terminal-prompt {
+    color: #0f0;
+    font-weight: bold;
+}
+
+.terminal-input-line input {
+    background: transparent;
+    border: none;
+    color: #0f0;
+    font-family: inherit;
+    font-size: inherit;
+    flex: 1;
+    outline: none;
+}
